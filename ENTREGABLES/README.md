@@ -1,0 +1,39 @@
+# Entregables — The Grinch Burger
+
+Todo lo entregable está en esta carpeta. El código fuente y los materiales
+originales quedan en el resto del workspace (ver mapa al final).
+
+## Archivos finales
+
+| Archivo | Qué es |
+|---|---|
+| `the-grinch-burger.mp4` | **El anuncio en vídeo**: 25 s, 1080×1920, 24 fps, H.264 + audio AAC estéreo (44 MB). Renderizado frame a frame desde el HTML. |
+| `the-grinch-burger.html` | **El anuncio interactivo autónomo**: archivo único de 1,35 MB. Ábrelo en cualquier navegador moderno; se reproduce solo (espacio = pausa/reanudar, M = silencio, R = reiniciar). |
+| `AUDITORIA.md` | Diagnóstico completo del proyecto original y plan de mejora por fases. |
+| `MEJORA.md` | Resumen de la mejora aplicada: correcciones visuales e integración de la foto IA en el cierre. |
+| `frames-mejora/` | 9 frames clave de la versión mejorada (revelación, cheddar, bacon, montaje, impacto, fondo festivo, hero, cierre y finale). |
+
+## Cómo se reproduce / reconstruye
+
+- **Ver el anuncio**: abre `the-grinch-burger.html` en el navegador (doble clic).
+  Atajos: `?t=23` empieza en el segundo indicado, `?still` lo congela para
+  capturas, `?nohero` fuerza el cierre 100 % 3D sin la foto IA.
+- **Ver el vídeo**: cualquier reproductor; el MP4 ya trae el audio mezclado.
+- **Reconstruir el HTML** desde el código fuente:
+  `cd ../grinch-burger && npm install && node build.mjs`
+  (las fotos de `grinch-burger/assets/` se incrustan solas en el build).
+
+## Mapa del workspace (fuentes y materiales)
+
+| Carpeta | Contenido |
+|---|---|
+| `grinch-burger/` | Código fuente del anuncio (Three.js + GSAP) y los originales del HTML y el MP4. |
+| `grinch-burger-v2/` | Pipeline experimental anterior (assets IA, herramientas Python). De aquí salió la foto del hero. |
+| `uploads/` | Referencias visuales originales (8 anuncios de inspiración). |
+| `auditoria/` | Auditoría y frames de la versión original (`frames/`) junto a la mejora (`frames-mejora/`, `MEJORA.md`). |
+| `workspace-…zip` | Paquete original recibido de GitHub (respaldo, 20 MB). |
+
+> Nota de calidad: el MP4 se renderizó en un entorno sin GPU (SwiftShader),
+> con el lienzo interno a 540×960 y reescalado a 1080×1920. El HTML en un
+> navegador con GPU real se ve más nítido; el MP4 es la referencia fiel de
+> montaje, timing, color y sonido.

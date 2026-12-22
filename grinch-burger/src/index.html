@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#03120a">
+<title>THE GRINCH BURGER — Christmas 2026</title>
+<style>
+  :root { --lime: #b6ff3c; --cream: #fff4de; --red: #d7141f; --gold: #ffd36a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #020b05; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse 70% 60% at 50% 45%, #0e3a1d 0%, #05170c 48%, #010603 100%);
+    font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  #stage {
+    position: relative; overflow: hidden; background: #010501; width: 100vw; height: 100vh;
+    box-shadow: 0 0 0 1px rgba(182, 255, 60, .08), 0 30px 90px rgba(0, 0, 0, .65), 0 0 120px rgba(60, 200, 80, .12);
+    cursor: pointer;
+  }
+  #stage.framed { border-radius: 18px; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .pill {
+    position: relative; display: flex; align-items: center; gap: .55em;
+    height: 38px; padding: 0 14px 0 12px; border: 1px solid rgba(255, 244, 222, .28); border-radius: 99px;
+    background: rgba(3, 18, 9, .55); color: var(--cream); cursor: pointer;
+    font: 800 11px/1 'Montserrat', system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: opacity .35s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1), background .25s ease;
+  }
+  .pill:hover { background: rgba(20, 60, 28, .8); }
+  .pill:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .pill svg { width: 18px; height: 18px; flex: none; }
+  /* los controles van fuera del encuadre cuando hay sitio, para no tapar el anuncio */
+  #controls { position: fixed; z-index: 5; display: flex; gap: 10px; align-items: flex-end; flex-direction: column-reverse; }
+  #controls.below { flex-direction: row-reverse; align-items: center; }
+  #controls.inside { flex-direction: row-reverse; gap: 6px; }
+  #controls.inside .pill { height: 30px; padding: 0 10px 0 9px; font-size: 9.5px; }
+  #controls.inside .pill svg { width: 15px; height: 15px; }
+  #controls.inside .pill.compact, #controls.inside #replay { width: 30px; padding: 0; justify-content: center; }
+  #controls.inside #replay span { display: none; }
+  #sound.invite { border-color: var(--lime); animation: invite 1.4s ease-in-out infinite; }
+  #sound.compact { width: 38px; padding: 0; justify-content: center; }
+  #sound.compact span { display: none; }
+  #sound .on, #sound.playing .off { display: none; }
+  #sound.playing .on { display: block; }
+  #replay { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  #replay.show { opacity: 1; transform: none; pointer-events: auto; }
+  @keyframes invite {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(182, 255, 60, .55); transform: scale(1); }
+    55% { box-shadow: 0 0 0 9px rgba(182, 255, 60, 0); transform: scale(1.045); }
+  }
+
+  #loader {
+    position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    background: radial-gradient(circle at 50% 45%, #0d3a1c, #020b05 70%); color: var(--cream); transition: opacity .6s ease; cursor: default;
+  }
+  #loader.gone { opacity: 0; pointer-events: none; }
+  .orb { width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #eaff9a, #7ccf1c 45%, #1c6a12 100%);
+    box-shadow: 0 0 46px rgba(150, 255, 60, .55); animation: breathe 1.3s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(.9) translateY(4px); } 50% { transform: scale(1.04) translateY(-6px); } }
+  .msg { font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; text-align: center; padding: 0 20px; }
+  .bar { width: min(220px, 60%); height: 4px; border-radius: 9px; background: rgba(255, 244, 222, .14); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); transition: transform .25s ease;
+    background: linear-gradient(90deg, var(--lime), var(--gold), var(--red)); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="gl" aria-label="Anuncio animado de The Grinch Burger"></canvas>
+    <p class="sr">The Grinch Burger. The most unexpected Christmas bite. Get yours now!</p>
+    <div id="loader">
+      <div class="orb"></div>
+      <div class="msg" id="msg">Cocinando algo travieso…</div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </main>
+  <nav id="controls" class="inside" aria-label="Controles del anuncio">
+    <button id="sound" class="pill invite" type="button" aria-pressed="false" aria-label="Activar sonido">
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>
+      <span>Activar sonido</span>
+    </button>
+    <button id="replay" class="pill" type="button" aria-label="Ver de nuevo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <span>Repetir</span>
+    </button>
+  </nav>
+  <script>/*__APP__*/</script>
+</body>
+</html>
