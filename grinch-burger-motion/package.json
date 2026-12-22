@@ -1,0 +1,20 @@
+{
+  "name": "the-grinch-burger",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5",
+    "@fontsource/luckiest-guy": "^5",
+    "@fontsource/montserrat": "^5",
+    "@fontsource/shrikhand": "^5",
+    "@fontsource/yellowtail": "^5",
+    "gsap": "3.15.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

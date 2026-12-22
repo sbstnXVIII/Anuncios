@@ -57,3 +57,24 @@ Estructura: gancho (0–4 s) → aparición (4–10 s) → el antojo en macro
 (10–20 s) → explosión visual (20–28 s) → presentación final (28–35 s).
 Código fuente en `../grinch-burger-campana/` (`npm install && node build.mjs`
 reconstruye el HTML; las fotos y voces se incrustan solas).
+
+---
+
+## Campaña motion graphics (`campana-motion/`) — versión vigente
+
+Reconstrucción radical como **motion graphics publicitario de verdad**
+(36,4 s): motor Three.js + GSAP con cada ingrediente como capa 3D
+independiente, cámara orbital, macro shots, tipografía cinética en español
+y locución comercial. Sin fotos ni zooms: es animación por capas de extremo
+a extremo.
+
+| Archivo | Qué es |
+|---|---|
+| `campana-motion/the-grinch-burger-motion.mp4` | El anuncio en vídeo: 36,4 s, 1080×1920, 24 fps, H.264 + AAC (música, SFX y voz mezclados). |
+| `campana-motion/the-grinch-burger-motion.html` | Versión interactiva autónoma (1,03 MB). |
+| `campana-motion/frames/` | 6 frames clave (A–E) extraídos del MP4 final. |
+
+Escenas: A introducción tipográfica → B armado capa por capa → C exploded
+view con órbita y etiquetas → D acercamientos extremos → E hero shot con el
+nombre animado. Detalle completo en `campana-motion/README.md`. Código
+fuente en `../grinch-burger-motion/` (`npm install && node build.mjs`).
