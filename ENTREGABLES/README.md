@@ -37,3 +37,23 @@ originales quedan en el resto del workspace (ver mapa al final).
 > con el lienzo interno a 540×960 y reescalado a 1080×1920. El HTML en un
 > navegador con GPU real se ve más nítido; el MP4 es la referencia fiel de
 > montaje, timing, color y sonido.
+
+---
+
+## Campaña 2026 — pieza desde cero (`campana/`)
+
+Nueva campaña cinematográfica de **35 s** construida desde cero: fotografía
+gastronómica IA, tipografía cinética en español, música original sintetizada
+(116 BPM con campanas navideñas), diseño sonoro de cocina y **locución
+comercial en español latinoamericano**.
+
+| Archivo | Qué es |
+|---|---|
+| `campana/the-grinch-burger-campana.mp4` | El anuncio en vídeo: 35 s, 1080×1920 nativo, 24 fps, H.264 + AAC (con la voz mezclada). |
+| `campana/the-grinch-burger-campana.html` | Versión interactiva autónoma (3,7 MB): clic para activar el audio; espacio = pausa, M = silencio, R = reiniciar. |
+| `campana/frames-campana/` | 6 frames clave de las 5 escenas a resolución completa. |
+
+Estructura: gancho (0–4 s) → aparición (4–10 s) → el antojo en macro
+(10–20 s) → explosión visual (20–28 s) → presentación final (28–35 s).
+Código fuente en `../grinch-burger-campana/` (`npm install && node build.mjs`
+reconstruye el HTML; las fotos y voces se incrustan solas).
