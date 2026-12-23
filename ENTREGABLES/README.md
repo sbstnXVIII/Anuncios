@@ -78,3 +78,24 @@ Escenas: A introducción tipográfica → B armado capa por capa → C exploded
 view con órbita y etiquetas → D acercamientos extremos → E hero shot con el
 nombre animado. Detalle completo en `campana-motion/README.md`. Código
 fuente en `../grinch-burger-motion/` (`npm install && node build.mjs`).
+
+---
+
+## Campaña PRO — imágenes externas animadas (`campana-pro/`) — versión vigente
+
+Tercera iteración: **fotografía generada con IA integrada como capas
+animadas reales** (36,4 s). Los ingredientes se extrajeron como recortes
+con alfa y se animan con física (vuelo, aterrizaje con squash, exploded
+view con parallax y etiquetas); las placas macro llevan recortes en
+primer plano con movimiento de cámara — nada de diapositivas.
+
+| Archivo | Qué es |
+|---|---|
+| `campana-pro/the-grinch-burger-pro.mp4` | El anuncio en vídeo: 36,4 s, 1080×1920, 24 fps, H.264 + AAC (23 MB). |
+| `campana-pro/the-grinch-burger-pro.html` | Versión interactiva autónoma (4,3 MB): reproducir, pausar, silenciar y repetir. |
+| `campana-pro/frames/` | 6 frames clave (A–E) del MP4 final. |
+
+Escenas: A misterio tipográfico → B armado capa por capa → C exploded
+view etiquetado → D macros con recortes en primer plano → E póster hero
+con CTA. Detalle en `campana-pro/README.md`. Código fuente en
+`../grinch-burger-pro/` (`npm install && npm run build`).

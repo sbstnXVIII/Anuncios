@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE GRINCH BURGER — Anuncio Motion Graphics PRO</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #02140a; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff3d9; }
+  #app { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+         background: radial-gradient(120% 90% at 50% 30%, #0a3d1e 0%, #02140a 70%); }
+  canvas#stage { width: min(100vw, calc(100vh * 9 / 16)); height: auto; display: block;
+                 box-shadow: 0 0 90px rgba(0,0,0,.55); }
+  #loader { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 18px;
+            align-items: center; justify-content: center; background: rgba(2,20,10,.72);
+            transition: opacity .6s ease; z-index: 30; }
+  #loader.hide { opacity: 0; pointer-events: none; }
+  #loader .logo { font-size: clamp(20px, 4vw, 34px); letter-spacing: .35em; font-weight: 800; color: #eaffa8; text-align: center; }
+  .barWrap { width: min(320px, 70vw); height: 8px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+  #bar { height: 100%; width: 100%; background: linear-gradient(90deg, #8ed81a, #57a30d); transform-origin: left; transform: scaleX(0); }
+  #msg { font-size: 14px; opacity: .8; }
+  #playBtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 20;
+             border: 0; cursor: pointer; border-radius: 999px; padding: 18px 42px;
+             font-size: clamp(18px, 3.2vw, 26px); font-weight: 800; letter-spacing: .02em; color: #fff;
+             background: linear-gradient(135deg, #8fe01d, #2f7a06);
+             box-shadow: 0 14px 44px rgba(60,160,10,.45), inset 0 2px 0 rgba(255,255,255,.35);
+             display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  #playBtn small { font-size: 12px; font-weight: 600; opacity: .85; letter-spacing: .14em; }
+  #playBtn:hover { filter: brightness(1.08); }
+  #playBtn:disabled { opacity: .6; cursor: wait; }
+  #controls { position: absolute; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20;
+              display: flex; gap: 10px; }
+  #controls button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+                     background: rgba(4,32,14,.62); color: #fff3d9; font-size: 19px; cursor: pointer;
+                     backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; }
+  #controls button:hover { background: rgba(10,70,26,.8); }
+  #progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); z-index: 15; }
+  #progressFill { height: 100%; background: #b7f03a; transform-origin: left; transform: scaleX(0); }
+  body.still #playBtn, body.still #controls, body.still #progress { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="stage" width="1080" height="1920"></canvas>
+  <div id="loader">
+    <div class="logo">THE GRINCH BURGER</div>
+    <div class="barWrap"><div id="bar"></div></div>
+    <div id="msg">Cargando la travesura…</div>
+  </div>
+  <button id="playBtn" hidden>▶&nbsp; Ver el anuncio<small>CON SONIDO · 36 S</small></button>
+  <div id="controls" hidden>
+    <button id="pauseBtn" title="Pausar / reproducir">⏸</button>
+    <button id="soundBtn" title="Silencio">🔊</button>
+    <button id="replayBtn" title="Repetir">↺</button>
+  </div>
+  <div id="progress"><div id="progressFill"></div></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
