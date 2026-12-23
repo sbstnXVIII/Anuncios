@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE GRINCH BURGER — El sabor más verde de la Navidad</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 90% at 50% 30%, #0b2e16 0%, #04140a 55%, #010604 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; font-family: Montserrat, system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #stage {
+    position: relative; aspect-ratio: 9 / 16; height: 100dvh; max-width: 100vw;
+    box-shadow: 0 0 90px rgba(0,0,0,.85), 0 0 26px rgba(46, 204, 90, .18);
+    background: #020a05;
+  }
+  @media (min-aspect-ratio: 9/16) { #stage { height: 100dvh; width: auto; } }
+  @media (max-aspect-ratio: 9/16) { #stage { width: 100vw; height: auto; } }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  #loader {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; z-index: 5;
+    background: radial-gradient(90% 70% at 50% 38%, #07240f 0%, #020a05 78%);
+    color: #ffe9b0; text-align: center; transition: opacity .6s ease;
+  }
+  #loader.hide { opacity: 0; pointer-events: none; }
+  #loader .logo { font-family: Anton, sans-serif; font-size: clamp(26px, 6vw, 44px); letter-spacing: .06em; color: #7ee787; text-shadow: 0 3px 0 #06351a, 0 6px 22px rgba(0,0,0,.7); }
+  #loader .logo small { display: block; font-size: .38em; letter-spacing: .55em; color: #ffd159; margin-bottom: 6px; }
+  #barwrap { width: min(62%, 340px); height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+  #bar { height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #2ecc5a, #ffd159); border-radius: 99px; transition: transform .3s ease; }
+  #msg { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,233,176,.75); }
+  #controls {
+    position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 10; opacity: .92;
+  }
+  #controls button {
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,209,89,.45);
+    background: rgba(4, 26, 12, .72); color: #ffe9b0; font-size: 18px; cursor: pointer;
+    backdrop-filter: blur(6px); transition: transform .15s ease, background .15s ease;
+  }
+  #controls button:hover { transform: scale(1.08); background: rgba(10, 51, 24, .9); }
+  #controls button:active { transform: scale(.96); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="loader">
+    <div class="logo"><small>THE</small>GRINCH BURGER</div>
+    <div id="barwrap"><div id="bar"></div></div>
+    <div id="msg">Cargando…</div>
+  </div>
+</div>
+<div id="controls">
+  <button id="playBtn" aria-label="Reproducir o pausar">❚❚</button>
+  <button id="muteBtn" aria-label="Silencio">🔊</button>
+  <button id="restartBtn" aria-label="Reiniciar">↺</button>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
